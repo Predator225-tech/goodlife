@@ -39,7 +39,7 @@ CREATE TABLE regimes (
     p_viande DECIMAL(5,2) NOT NULL, -- % viande
     p_poisson DECIMAL(5,2) NOT NULL, -- % poisson[cite: 1]
     p_volaille DECIMAL(5,2) NOT NULL, -- % volaille[cite: 1]
-    poids_impact_par_semaine DECIMAL(5,2) NOT NULL -- Variation poids[cite: 1]
+    impact_poids_par_semaine DECIMAL(5,2) NOT NULL -- Variation poids[cite: 1]
 ) ENGINE=InnoDB;
 
 -- Table des prix (Car le prix varie selon la durée)[cite: 1]
@@ -52,10 +52,10 @@ CREATE TABLE regimes_prix (
 ) ENGINE=InnoDB;
 
 -- Table des activités sportives[cite: 1]
-CREATE TABLE activites (
+CREATE TABLE sports (
     id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     nom VARCHAR(120) NOT NULL UNIQUE,
-    description TEXT
+    calories_burn_index DECIMAL(5,2) NOT NULL
 ) ENGINE=InnoDB;
 
 -- Codes wallet (Les 15 codes requis)[cite: 1]

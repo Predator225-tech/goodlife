@@ -1,3 +1,83 @@
+# Goodlife — Installation portable
+
+But: rendre le projet exécutable sur n'importe quel PC. Deux méthodes : Docker (recommandé) ou Composer (classique).
+
+## Méthode recommandée — Docker (portable)
+
+Pré-requis : `docker` et `docker compose` installés.
+
+1. Démarrer les conteneurs :
+
+```bash
+docker compose up -d
+```
+
+2. Importer la base (si nécessaire) :
+
+```bash
+# si vous n'êtes pas dans le groupe docker, précédez par sudo
+docker exec -i goodlife_db mysql -u root -prootpass goodlife < base.sql
+```
+
+3. Ouvrir l'application : http://localhost:8080
+
+Notes :
+- Si vous obtenez `permission denied` sur `/var/run/docker.sock`, ajoutez votre utilisateur au groupe `docker` :
+
+```bash
+sudo usermod -aG docker $USER
+# puis reconnectez-vous ou faites `newgrp docker`
+```
+
+## Méthode alternative — Composer (si vous préférez ne pas utiliser Docker)
+
+Pré-requis : PHP >= 8.2, Composer, MySQL/MariaDB, extensions PHP (`pdo_mysql`, `mbstring`, `xml`, `curl`, `zip`, `gd`).
+
+1. Installer les dépendances :
+
+```bash
+composer install
+```
+
+2. Copier l'exemple d'environnement et éditer les paramètres DB :
+
+```bash
+cp .env.example .env
+# modifier .env pour renseigner DB_HOST, DB_USER, DB_PASS, etc.
+```
+
+3. Créer/Importer la base :
+
+```bash
+mysql -u root -p goodlife < base.sql
+```
+
+4. Permissions :
+
+```bash
+chmod -R 775 writable
+```
+
+5. Lancer le serveur de développement :
+
+```bash
+php spark serve
+```
+
+## Option « vendorize » (si vous voulez zéro dépendance sur la machine cible)
+
+Vous pouvez committer le dossier `vendor/` dans le dépôt ou fournir une archive release contenant `vendor/`. Avantage : aucun Composer requis sur la machine cible. Inconvénient : gros dépôt et mises à jour plus lourdes.
+
+## Remarques pratiques
+- Évitez les espaces et caractères spéciaux (par ex. `#`) dans le chemin du projet — certains outils/shells posent problème.
+- `docker-compose.yml` et `.env.example` sont fournis. Si vous voulez, je peux créer une image Docker buildée (avec dépendances préinstallées) ou committer `vendor/`.
+
+---
+Si vous voulez que je mette en place l'une des options suivantes automatiquement, dites laquelle :
+
+- **A** : Committer `vendor/` dans le dépôt (vendorize)
+- **B** : Créer une image Docker buildée et publier un `Dockerfile` + mise à jour `docker-compose.yml`
+- **C** : Générer une release ZIP contenant `vendor/`
 # CodeIgniter 4 Application Starter
 
 ## What is CodeIgniter?

@@ -1,0 +1,29 @@
+version: '3.8'
+services:
+  app:
+    image: php:8.2-apache
+    container_name: goodlife_app
+    volumes:
+      - ./:/var/www/html
+    ports:
+      - "8080:80"
+    working_dir: /var/www/html
+    environment:
+      COMPOSER_ALLOW_SUPERUSER: 1
+    depends_on:
+      - db
+    command: bash -lc "composer install --no-interaction && apache2-foreground"
+  db:
+    image: mysql:8.0
+    container_name: goodlife_db
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: goodlife
+      MYSQL_USER: user
+      MYSQL_PASSWORD: pass
+    ports:
+      - "3306:3306"
+    volumes:
+      - dbdata:/var/lib/mysql
+volumes:
+  dbdata:
